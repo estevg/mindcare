@@ -22,4 +22,4 @@ pruebas/test_mindcare.py::test_cp14_marcar_actividad PASSED              [ 93%]
 pruebas/test_mindcare.py::test_cp15_perfil_y_panel PASSED                [100%]
 
 - generated xml file: /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium/resultados/ronda-2-junit.xml -
-============================= 15 passed in 15.48s ==============================
+============================= 15 passed in 15.74s ==============================

@@ -4,9 +4,9 @@
   "ficha": "3235908",
   "herramienta": "Selenium WebDriver (Python) + pytest",
   "ronda": 2,
-  "inicio": "2026-12-13 18:11:16",
-  "fin": "2026-12-13 18:11:32",
-  "duracion_total_s": 15.52,
+  "inicio": "2026-12-13 18:23:27",
+  "fin": "2026-12-13 18:23:42",
+  "duracion_total_s": 15.78,
   "total": 15,
   "aprobados": 15,
   "fallidos": 0,
@@ -19,7 +19,7 @@
       "nombre": "Registro exitoso",
       "requisito": "RF01",
       "resultado": "APROBADO",
-      "duracion_s": 0.74,
+      "duracion_s": 0.98,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP01-registro-exitoso.png"
     },
@@ -28,7 +28,7 @@
       "nombre": "Registro con datos invalidos muestra mensajes",
       "requisito": "RF01",
       "resultado": "APROBADO",
-      "duracion_s": 0.48,
+      "duracion_s": 0.52,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP02-registro-invalido.png"
     },
@@ -37,7 +37,7 @@
       "nombre": "Inicio de sesion correcto lleva al panel",
       "requisito": "RF02",
       "resultado": "APROBADO",
-      "duracion_s": 0.32,
+      "duracion_s": 0.33,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP03-login-correcto.png"
     },
@@ -46,7 +46,7 @@
       "nombre": "Inicio de sesion con contrasena incorrecta muestra error",
       "requisito": "RF02",
       "resultado": "APROBADO",
-      "duracion_s": 0.76,
+      "duracion_s": 0.25,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP04-login-clave-incorrecta.png"
     },
@@ -55,7 +55,7 @@
       "nombre": "Acceso al panel sin sesion redirige al login",
       "requisito": "RF02",
       "resultado": "APROBADO",
-      "duracion_s": 0.19,
+      "duracion_s": 0.17,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP05-panel-sin-sesion.png"
     },
@@ -64,7 +64,7 @@
       "nombre": "Evaluacion diaria con ansiedad alta genera recomendacion",
       "requisito": "RF03/RF06",
       "resultado": "APROBADO",
-      "duracion_s": 0.77,
+      "duracion_s": 0.75,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP06-evaluacion-guardada.png"
     },
@@ -73,7 +73,7 @@
       "nombre": "Evaluacion duplicada el mismo dia es rechazada",
       "requisito": "RF03",
       "resultado": "APROBADO",
-      "duracion_s": 0.96,
+      "duracion_s": 1.51,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP07-evaluacion-duplicada.png"
     },
@@ -82,7 +82,7 @@
       "nombre": "Diario: crear entrada",
       "requisito": "RF05",
       "resultado": "APROBADO",
-      "duracion_s": 0.72,
+      "duracion_s": 0.75,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP08-diario-crear.png"
     },
@@ -91,7 +91,7 @@
       "nombre": "Diario: editar entrada",
       "requisito": "RF05",
       "resultado": "APROBADO",
-      "duracion_s": 0.25,
+      "duracion_s": 0.27,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP09-diario-editar.png"
     },
@@ -100,7 +100,7 @@
       "nombre": "Diario: eliminar entrada con confirmacion",
       "requisito": "RF05",
       "resultado": "APROBADO",
-      "duracion_s": 1.85,
+      "duracion_s": 1.87,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP10-diario-eliminar.png"
     },
@@ -109,7 +109,7 @@
       "nombre": "Filtro de actividades por categoria",
       "requisito": "RF04",
       "resultado": "APROBADO",
-      "duracion_s": 0.27,
+      "duracion_s": 0.77,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP11-filtro-actividades.png"
     },
@@ -118,7 +118,7 @@
       "nombre": "Cerrar sesion",
       "requisito": "RF02",
       "resultado": "APROBADO",
-      "duracion_s": 0.16,
+      "duracion_s": 0.17,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP12-cerrar-sesion.png"
     },
@@ -127,7 +127,7 @@
       "nombre": "Registro con correo repetido es rechazado por el servidor",
       "requisito": "RF01",
       "resultado": "APROBADO",
-      "duracion_s": 0.79,
+      "duracion_s": 0.84,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP13-registro-correo-repetido.png"
     },
@@ -136,7 +136,7 @@
       "nombre": "Marcar una actividad como realizada",
       "requisito": "RF04",
       "resultado": "APROBADO",
-      "duracion_s": 0.18,
+      "duracion_s": 0.71,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP14-actividad-realizada.png"
     },
@@ -145,7 +145,7 @@
       "nombre": "Perfil: actualizar datos y ver el progreso en el panel",
       "requisito": "RF07",
       "resultado": "APROBADO",
-      "duracion_s": 0.71,
+      "duracion_s": 0.22,
       "mensaje": "Todas las aserciones se cumplieron.",
       "captura": "capturas/ronda-2/CP15-perfil-actualizado.png"
     }

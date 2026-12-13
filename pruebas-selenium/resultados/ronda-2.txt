@@ -1,26 +1,26 @@
 MindCare - Reporte de pruebas funcionales (Selenium WebDriver con Python)
 Autor: Esteban David Vega Iriarte - Ficha 3235908
-Ronda 2: 2026-12-13 18:11:16 a 2026-12-13 18:11:32 (15.52 s)
+Ronda 2: 2026-12-13 18:23:27 a 2026-12-13 18:23:42 (15.78 s)
 
 Total: 15   Aprobados: 15   Fallidos: 0   Exito: 100.0 %
 
 ID    Requisito  Caso                                                Resultado   Dur. (s)
 -----------------------------------------------------------------------------------------
-CP01  RF01       Registro exitoso                                    APROBADO        0.74
-CP02  RF01       Registro con datos invalidos muestra mensajes       APROBADO        0.48
-CP03  RF02       Inicio de sesion correcto lleva al panel            APROBADO        0.32
-CP04  RF02       Inicio de sesion con contrasena incorrecta muestra errorAPROBADO        0.76
-CP05  RF02       Acceso al panel sin sesion redirige al login        APROBADO        0.19
-CP06  RF03/RF06  Evaluacion diaria con ansiedad alta genera recomendacionAPROBADO        0.77
-CP07  RF03       Evaluacion duplicada el mismo dia es rechazada      APROBADO        0.96
-CP08  RF05       Diario: crear entrada                               APROBADO        0.72
-CP09  RF05       Diario: editar entrada                              APROBADO        0.25
-CP10  RF05       Diario: eliminar entrada con confirmacion           APROBADO        1.85
-CP11  RF04       Filtro de actividades por categoria                 APROBADO        0.27
-CP12  RF02       Cerrar sesion                                       APROBADO        0.16
-CP13  RF01       Registro con correo repetido es rechazado por el servidorAPROBADO        0.79
-CP14  RF04       Marcar una actividad como realizada                 APROBADO        0.18
-CP15  RF07       Perfil: actualizar datos y ver el progreso en el panelAPROBADO        0.71
+CP01  RF01       Registro exitoso                                    APROBADO        0.98
+CP02  RF01       Registro con datos invalidos muestra mensajes       APROBADO        0.52
+CP03  RF02       Inicio de sesion correcto lleva al panel            APROBADO        0.33
+CP04  RF02       Inicio de sesion con contrasena incorrecta muestra errorAPROBADO        0.25
+CP05  RF02       Acceso al panel sin sesion redirige al login        APROBADO        0.17
+CP06  RF03/RF06  Evaluacion diaria con ansiedad alta genera recomendacionAPROBADO        0.75
+CP07  RF03       Evaluacion duplicada el mismo dia es rechazada      APROBADO        1.51
+CP08  RF05       Diario: crear entrada                               APROBADO        0.75
+CP09  RF05       Diario: editar entrada                              APROBADO        0.27
+CP10  RF05       Diario: eliminar entrada con confirmacion           APROBADO        1.87
+CP11  RF04       Filtro de actividades por categoria                 APROBADO        0.77
+CP12  RF02       Cerrar sesion                                       APROBADO        0.17
+CP13  RF01       Registro con correo repetido es rechazado por el servidorAPROBADO        0.84
+CP14  RF04       Marcar una actividad como realizada                 APROBADO        0.71
+CP15  RF07       Perfil: actualizar datos y ver el progreso en el panelAPROBADO        0.22
 
 Detalle:
 - CP01 [APROBADO] Todas las aserciones se cumplieron.
