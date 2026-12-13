@@ -131,7 +131,7 @@ require __DIR__ . '/includes/cabecera.php';
                     <td class="text-center fw-bold"><?= (int) $fila['animo'] ?></td>
                     <td class="text-center fw-bold"><?= (int) $fila['ansiedad'] ?></td>
                     <td class="text-center fw-bold"><?= (int) $fila['estres'] ?></td>
-                    <td class="mc-subtitle"><?= e($fila['nota'] ?? '—') ?></td>
+                    <td class="mc-subtitle"><?= e($fila['nota'] ?? '-') ?></td>
                   </tr>
                 <?php endforeach; ?>
                 </tbody>
