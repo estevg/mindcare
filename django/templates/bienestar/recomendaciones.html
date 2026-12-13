@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Recomendaciones{% endblock %}
+{% block contenido %}
+  <div style="max-width:760px;">
+    <p class="mc-eyebrow mb-1">Recomendaciones</p>
+    <h1 class="mc-title mb-2" style="font-size:30px;">Pensadas para ti</h1>
+    <p class="mc-subtitle mb-4">Se crean a partir de cómo registras tu día: ansiedad o estrés de 7 o más sugieren una respiración; un ánimo de 3 o menos sugiere escribir.</p>
+    {% for r in recomendaciones %}
+      <div class="mc-card-soft p-4 mb-3">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="mc-chip mc-chip-{{ r.actividad.categoria|lower|slice:':4' }}">{{ r.actividad.categoria }}</span>
+          <span class="mc-subtitle" style="font-size:13.5px;">{{ r.actividad.duracion }} min · {{ r.fecha|date:"d/m/Y" }}</span>
+        </div>
+        <h2 class="mb-1" style="font-size:18px;font-weight:800;">{{ r.actividad.titulo }}</h2>
+        <p class="mc-subtitle mb-3">{{ r.motivo }}</p>
+        <a class="btn-mc-soft text-decoration-none" href="{% url 'bienestar:actividades' %}?categoria={{ r.actividad.categoria|urlencode }}">Ver actividad</a>
+      </div>
+    {% empty %}
+      <div class="mc-card-soft p-4">
+        <p class="mc-subtitle mb-3">Aún no tienes recomendaciones. Aparecen cuando una evaluación muestra ansiedad o estrés altos, o un ánimo bajo.</p>
+        <a href="{% url 'bienestar:evaluacion' %}" class="btn-mc">Hacer una evaluación</a>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

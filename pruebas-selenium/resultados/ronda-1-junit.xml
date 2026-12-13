@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="15" time="28.810" timestamp="2026-12-13T18:10:47.943529-05:00" hostname="MacBook-Pro-de-elliot.local"><testcase classname="pruebas.test_mindcare" name="test_cp01_registro_exitoso" time="1.369" /><testcase classname="pruebas.test_mindcare" name="test_cp02_registro_invalido" time="0.563" /><testcase classname="pruebas.test_mindcare" name="test_cp13_registro_correo_repetido" time="1.551" /><testcase classname="pruebas.test_mindcare" name="test_cp03_login_correcto" time="0.735" /><testcase classname="pruebas.test_mindcare" name="test_cp04_login_clave_incorrecta" time="0.779" /><testcase classname="pruebas.test_mindcare" name="test_cp05_panel_sin_sesion" time="0.200" /><testcase classname="pruebas.test_mindcare" name="test_cp12_cerrar_sesion" time="10.960"><failure message="selenium.common.exceptions.TimeoutException: Message: No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="c46b523692a28def46511ee199750ad6")&gt;
+sesion = {'nombres': 'Prueba', 'apellidos': 'Automatizada Selenium', 'cedula': '950104871', 'fecha_nacimiento': '1999-05-20', ...}
+captura = &lt;function captura.&lt;locals&gt;.tomar at 0x10b5c5440&gt;
+
+    @pytest.mark.caso("CP12", "Cerrar sesion", "RF02")
+    def test_cp12_cerrar_sesion(driver, sesion, captura):
+        driver.get(url("panel.php"))
+        driver.find_element(By.XPATH, "//aside//a[contains(., 'Cerrar sesión')]").click()
+    
+        esperar_url(driver, "login.php")
+&gt;       esperar_texto(driver, "Cerraste sesión. ¡Hasta pronto!")
+
+pruebas/test_mindcare.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pruebas/ayudas.py:85: in esperar_texto
+    WebDriverWait(driver, ESPERA, ignored_exceptions=ignorar).until(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;selenium.webdriver.support.wait.WebDriverWait (session="c46b523692a28def46511ee199750ad6")&gt;
+method = &lt;function esperar_texto.&lt;locals&gt;.&lt;lambda&gt; at 0x10b5c5bc0&gt;
+message = "No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'"
+
+    def until(self, method: Callable[[D], Literal[False] | T], message: str = "") -&gt; T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Args:
+            method: A callable object that takes a WebDriver instance as an
+                argument.
+            message: Optional message for TimeoutException.
+    
+        Returns:
+            The result of the last call to `method`.
+    
+        Raises:
+            TimeoutException: If 'method' does not return a truthy value within
+                the WebDriverWait object's timeout.
+    
+        Example:
+            &gt;&gt;&gt; from selenium.webdriver.common.by import By
+            &gt;&gt;&gt; from selenium.webdriver.support.wait import WebDriverWait
+            &gt;&gt;&gt; from selenium.webdriver.support import expected_conditions as EC
+            &gt;&gt;&gt;
+            &gt;&gt;&gt; # Wait until an element is visible on the page
+            &gt;&gt;&gt; wait = WebDriverWait(driver, 10)
+            &gt;&gt;&gt; element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+            &gt;&gt;&gt; print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() &gt; end_time:
+                break
+            time.sleep(self._poll)
+&gt;       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:121: TimeoutException</failure></testcase><testcase classname="pruebas.test_mindcare" name="test_cp06_evaluacion_ansiedad_alta" time="1.392" /><testcase classname="pruebas.test_mindcare" name="test_cp07_evaluacion_duplicada" time="2.089" /><testcase classname="pruebas.test_mindcare" name="test_cp08_diario_crear" time="1.337" /><testcase classname="pruebas.test_mindcare" name="test_cp09_diario_editar" time="1.388" /><testcase classname="pruebas.test_mindcare" name="test_cp10_diario_eliminar" time="2.495" /><testcase classname="pruebas.test_mindcare" name="test_cp11_filtro_actividades" time="1.379" /><testcase classname="pruebas.test_mindcare" name="test_cp14_marcar_actividad" time="1.345" /><testcase classname="pruebas.test_mindcare" name="test_cp15_perfil_y_panel" time="1.079" /></testsuite></testsuites>

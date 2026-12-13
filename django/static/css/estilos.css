@@ -1,0 +1,168 @@
+/* ============================================================
+   MindCare - Hoja de estilos del proyecto Django
+   Autor: Esteban David Vega Iriarte - Ficha 3235908
+   Bootstrap 5 llega por CDN; aquí va la identidad visual de MindCare.
+   ============================================================ */
+
+:root {
+  --mc-fondo: #eef2f4;
+  --mc-texto: #1e3a4e;
+  --mc-primario: #2f6d94;
+  --mc-primario-o: #285d7f;
+  --mc-alerta: #c74b42;
+  --mc-secundario: #7fb0c9;
+  --mc-texto-2: #61707a;
+  --mc-label: #33454f;
+  --mc-borde: #e7edf0;
+  --mc-borde-campo: #d7e0e5;
+  --mc-campo-bg: #f8fafb;
+}
+
+body {
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  background: var(--mc-fondo);
+  color: var(--mc-texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1; }
+
+a { color: var(--mc-primario); text-decoration: none; }
+a:hover { color: var(--mc-primario-o); text-decoration: underline; }
+
+/* Marca y menú */
+.mc-topbar {
+  background: #fff;
+  border-bottom: 1px solid #e4ebef;
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.mc-brand { display: flex; align-items: center; gap: 10px; }
+.mc-brand img { width: 40px; height: 40px; object-fit: contain; }
+.mc-brand span {
+  font-size: 21px; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--mc-texto);
+}
+.mc-nav-link {
+  padding: 8px 14px; border-radius: 10px;
+  font-size: 15px; font-weight: 600; color: var(--mc-texto-2);
+}
+.mc-nav-link:hover { background: #f6f8f9; text-decoration: none; }
+.mc-nav-link.active { background: #eaf1f5; color: var(--mc-primario); }
+
+/* Tarjetas y textos */
+.mc-card {
+  background: #fff; border: 1px solid var(--mc-borde); border-radius: 22px;
+  box-shadow: 0 24px 60px -28px rgba(30,58,78,0.35),
+    0 2px 8px rgba(30,58,78,0.05);
+}
+.mc-card-soft {
+  background: #fff; border: 1px solid var(--mc-borde); border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(30,58,78,.04);
+}
+.mc-title { font-weight: 800; letter-spacing: -0.02em; color: var(--mc-texto); }
+.mc-subtitle { color: var(--mc-texto-2); }
+.mc-eyebrow {
+  font-size: 13px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #7d8b94;
+}
+.mc-landing-hero { padding: 64px 0 48px; }
+.mc-landing-hero h1 { font-size: 44px; line-height: 1.1; }
+
+/* Formularios */
+.mc-label {
+  font-size: 14.5px; font-weight: 700; color: var(--mc-label);
+  margin-bottom: 6px; display: block;
+}
+.mc-input {
+  height: 50px; border-radius: 14px;
+  border: 1.5px solid var(--mc-borde-campo); background: var(--mc-campo-bg);
+  padding: 0 16px; font-size: 16px; color: var(--mc-texto); width: 100%;
+}
+textarea.mc-input { height: auto; padding: 12px 16px; resize: vertical; }
+select.mc-input { padding-right: 32px; }
+.mc-input:focus {
+  outline: none; border-color: var(--mc-primario);
+  box-shadow: 0 0 0 4px rgba(47,109,148,0.14);
+}
+.mc-input.is-invalid { border-color: var(--mc-alerta); }
+.mc-error {
+  color: #a83b34; font-weight: 600; font-size: 13.5px; margin-top: 4px;
+}
+.mc-ayuda { color: var(--mc-texto-2); font-size: 13px; margin-top: 4px; }
+
+/* Botones */
+.btn-mc {
+  height: 48px; border: none; border-radius: 14px;
+  background: var(--mc-primario); color: #fff;
+  font-size: 16px; font-weight: 700; padding: 0 24px; cursor: pointer;
+  box-shadow: 0 12px 24px -12px rgba(47,109,148,0.7);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-mc:hover { background: var(--mc-primario-o); color: #fff;
+  text-decoration: none; }
+.btn-mc-outline {
+  height: 48px; border: 1.5px solid var(--mc-borde-campo); border-radius: 14px;
+  background: #fff; color: var(--mc-label);
+  font-size: 15px; font-weight: 700; padding: 0 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-mc-outline:hover { background: #f6f8f9; text-decoration: none; }
+.btn-mc-soft {
+  border: none; border-radius: 12px; background: #eaf1f5;
+  color: var(--mc-primario); font-weight: 700; padding: 8px 16px;
+}
+.btn-mc-soft:hover { background: #dceaf1; color: var(--mc-primario); }
+.btn-mc-peligro {
+  border: none; border-radius: 12px; background: #fdf0ef;
+  color: #a83b34; font-weight: 700; padding: 8px 16px;
+}
+.btn-mc-peligro:hover { background: #f9dedb; color: #a83b34; }
+.btn-mc-alerta {
+  height: 48px; border: none; border-radius: 14px;
+  background: var(--mc-alerta); color: #fff; font-weight: 700; padding: 0 24px;
+}
+
+/* Mensajes */
+.mc-alert, .mc-alert-ok {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 600;
+}
+.mc-alert { background: #fdf0ef; border: 1px solid #f3ccc8; color: #a83b34; }
+.mc-alert-ok { background: #eef7f0; border: 1px solid #c7e5cf; color: #2f7a48; }
+
+/* Detalles */
+.mc-chip {
+  padding: 4px 12px; border-radius: 999px; font-size: 12.5px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+  display: inline-block;
+}
+.mc-chip-resp { color: #2f6d94; background: #e7f0f5; }
+.mc-chip-mind { color: #3d8a63; background: #e8f2ec; }
+.mc-chip-jour { color: #b5822c; background: #f7f0e2; }
+.mc-pill {
+  padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid var(--mc-borde-campo); background: #fff;
+  color: #4a5a64; font-size: 14px; font-weight: 600; display: inline-block;
+}
+.mc-pill:hover { text-decoration: none; background: #f6f8f9; }
+.mc-pill.on {
+  border-color: var(--mc-primario); background: var(--mc-primario); color: #fff;
+}
+.mc-numero {
+  font-size: 30px; font-weight: 800; color: var(--mc-primario);
+  line-height: 1.1;
+}
+.mc-hero {
+  background: linear-gradient(135deg, #2f6d94, #255877);
+  border-radius: 22px; color: #fff;
+}
+.mc-pie { color: var(--mc-texto-2); font-size: 14px; padding: 24px 0 32px; }
+.mc-texto-entrada { white-space: pre-wrap; }
+
+@media (max-width: 768px) {
+  .mc-landing-hero h1 { font-size: 32px; }
+}

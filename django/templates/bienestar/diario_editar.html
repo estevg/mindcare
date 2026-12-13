@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Editar entrada{% endblock %}
+{% block contenido %}
+  <div class="mx-auto" style="max-width:640px;">
+    <h1 class="mc-title mb-4" style="font-size:28px;">Editar entrada</h1>
+    <form method="post" novalidate class="mc-card-soft p-4">
+      {% csrf_token %}
+      {% include "bienestar/_campo.html" with campo=form.fecha %}
+      {% include "bienestar/_campo.html" with campo=form.emocion %}
+      {% include "bienestar/_campo.html" with campo=form.texto %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn-mc">Guardar cambios</button>
+        <a href="{% url 'bienestar:diario' %}" class="btn-mc-outline">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

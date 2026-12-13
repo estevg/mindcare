@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium/.venv/bin/python
+rootdir: /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium
+configfile: pytest.ini
+testpaths: pruebas
+collecting ... collected 15 items
+
+pruebas/test_mindcare.py::test_cp01_registro_exitoso PASSED              [  6%]
+pruebas/test_mindcare.py::test_cp02_registro_invalido PASSED             [ 13%]
+pruebas/test_mindcare.py::test_cp13_registro_correo_repetido PASSED      [ 20%]
+pruebas/test_mindcare.py::test_cp03_login_correcto PASSED                [ 26%]
+pruebas/test_mindcare.py::test_cp04_login_clave_incorrecta PASSED        [ 33%]
+pruebas/test_mindcare.py::test_cp05_panel_sin_sesion PASSED              [ 40%]
+pruebas/test_mindcare.py::test_cp12_cerrar_sesion PASSED                 [ 46%]
+pruebas/test_mindcare.py::test_cp06_evaluacion_ansiedad_alta PASSED      [ 53%]
+pruebas/test_mindcare.py::test_cp07_evaluacion_duplicada PASSED          [ 60%]
+pruebas/test_mindcare.py::test_cp08_diario_crear PASSED                  [ 66%]
+pruebas/test_mindcare.py::test_cp09_diario_editar PASSED                 [ 73%]
+pruebas/test_mindcare.py::test_cp10_diario_eliminar PASSED               [ 80%]
+pruebas/test_mindcare.py::test_cp11_filtro_actividades PASSED            [ 86%]
+pruebas/test_mindcare.py::test_cp14_marcar_actividad PASSED              [ 93%]
+pruebas/test_mindcare.py::test_cp15_perfil_y_panel PASSED                [100%]
+
+- generated xml file: /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium/resultados/ronda-2-junit.xml -
+============================= 15 passed in 15.48s ==============================

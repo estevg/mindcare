@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Diario emocional{% endblock %}
+{% block contenido %}
+  <div class="row g-4">
+    <div class="col-12 col-lg-5">
+      <p class="mc-eyebrow mb-1">Diario emocional</p>
+      <h1 class="mc-title mb-2" style="font-size:30px;">Tu diario</h1>
+      <p class="mc-subtitle mb-4">Escribir lo que sientes ayuda a ordenar tus pensamientos.</p>
+      <form method="post" novalidate class="mc-card-soft p-4">
+        {% csrf_token %}
+        {% include "bienestar/_campo.html" with campo=form.fecha %}
+        {% include "bienestar/_campo.html" with campo=form.emocion %}
+        {% include "bienestar/_campo.html" with campo=form.texto %}
+        <button type="submit" class="btn-mc w-100">Guardar entrada</button>
+      </form>
+    </div>
+    <div class="col-12 col-lg-7">
+      <h2 class="mc-title mb-3" style="font-size:22px;">Mis entradas</h2>
+      {% for entrada in entradas %}
+        <div class="mc-card-soft p-4 mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <div>
+              <span class="mc-chip mc-chip-resp">{{ entrada.emocion }}</span>
+              <span class="mc-subtitle ms-2">{{ entrada.fecha|date:"d/m/Y" }}</span>
+            </div>
+            <div class="d-flex gap-2">
+              <a class="btn-mc-soft text-decoration-none" href="{% url 'bienestar:diario_editar' entrada.pk %}">Editar</a>
+              <a class="btn-mc-peligro text-decoration-none" href="{% url 'bienestar:diario_eliminar' entrada.pk %}">Eliminar</a>
+            </div>
+          </div>
+          <p class="mb-0 mc-texto-entrada">{{ entrada.texto }}</p>
+        </div>
+      {% empty %}
+        <div class="mc-card-soft p-4"><p class="mc-subtitle mb-0">Aún no has escrito nada. Crea tu primera entrada.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

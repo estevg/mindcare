@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Actividades{% endblock %}
+{% block contenido %}
+  <p class="mc-eyebrow mb-1">Actividades</p>
+  <h1 class="mc-title mb-2" style="font-size:30px;">Practica un momento de calma</h1>
+  <p class="mc-subtitle mb-4">Elige una categoría y marca las actividades que ya hiciste.</p>
+
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a class="mc-pill {% if not categoria %}on{% endif %}" href="{% url 'bienestar:actividades' %}">Todas</a>
+    {% for nombre in categorias %}
+      <a class="mc-pill {% if categoria == nombre %}on{% endif %}" href="?categoria={{ nombre|urlencode }}">{{ nombre }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4">
+    {% for a in actividades %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="mc-card-soft p-4 h-100 d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="mc-chip mc-chip-{{ a.categoria|lower|slice:':4' }}">{{ a.categoria }}</span>
+            <span class="mc-subtitle" style="font-size:13.5px;">{{ a.duracion }} min</span>
+          </div>
+          <h2 style="font-size:18px;font-weight:800;">{{ a.titulo }}</h2>
+          <p class="mc-subtitle" style="font-size:14.5px;">{{ a.descripcion }}</p>
+          <form method="post" action="{% url 'bienestar:actividad_realizar' a.pk %}" class="mt-auto">
+            {% csrf_token %}
+            <input type="hidden" name="categoria" value="{{ categoria }}">
+            <button type="submit" class="btn-mc-soft">Marcar como realizada</button>
+            {% if a.veces %}<span class="mc-subtitle ms-2" style="font-size:13px;">Hecha {{ a.veces }} {% if a.veces == 1 %}vez{% else %}veces{% endif %}</span>{% endif %}
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12"><div class="mc-card-soft p-4"><p class="mc-subtitle mb-0">No hay actividades en esta categoría.</p></div></div>
+    {% endfor %}
+  </div>
+{% endblock %}

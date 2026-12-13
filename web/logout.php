@@ -9,6 +9,7 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
-session_start();   // sesión nueva y vacía solo para llevar el mensaje
+session_id(session_create_id());   // id nuevo: si no, PHP reutiliza el de la cookie borrada
+session_start();                   // sesión nueva y vacía solo para llevar el mensaje
 mensaje_flash('ok', 'Cerraste sesión. ¡Hasta pronto!');
 redirigir('login.php');

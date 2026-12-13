@@ -1,0 +1,61 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+  MindCare - Plantilla base: menú superior, mensajes y pie de página.
+  Autor: Esteban David Vega Iriarte - Ficha 3235908
+{% endcomment %}
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindCare · {% block titulo %}Tu entrenador emocional{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo-mindcare.png' %}">
+  <!-- Bootstrap 5 por CDN, igual que la maqueta del proyecto -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="{% static 'css/estilos.css' %}" rel="stylesheet">
+</head>
+<body>
+  <header class="mc-topbar">
+    <nav class="container d-flex align-items-center justify-content-between flex-wrap gap-2" aria-label="Menú principal">
+      <a href="{% url 'bienestar:inicio' %}" class="mc-brand text-decoration-none">
+        <img src="{% static 'img/logo-mindcare.png' %}" alt="Logo MindCare">
+        <span>MindCare</span>
+      </a>
+      <div class="d-flex align-items-center gap-1 flex-wrap">
+        <a class="mc-nav-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}" href="{% url 'bienestar:inicio' %}">Inicio</a>
+        {% if usuario_actual %}
+          <a class="mc-nav-link {% if request.resolver_match.url_name == 'panel' %}active{% endif %}" href="{% url 'bienestar:panel' %}">Panel</a>
+          <a class="mc-nav-link {% if request.resolver_match.url_name == 'evaluacion' %}active{% endif %}" href="{% url 'bienestar:evaluacion' %}">Evaluación</a>
+          <a class="mc-nav-link {% if request.resolver_match.url_name == 'diario' %}active{% endif %}" href="{% url 'bienestar:diario' %}">Diario</a>
+          <a class="mc-nav-link {% if request.resolver_match.url_name == 'actividades' %}active{% endif %}" href="{% url 'bienestar:actividades' %}">Actividades</a>
+          <a class="mc-nav-link {% if request.resolver_match.url_name == 'recomendaciones' %}active{% endif %}" href="{% url 'bienestar:recomendaciones' %}">Recomendaciones</a>
+          <a class="mc-nav-link" href="{% url 'bienestar:logout' %}">Cerrar sesión</a>
+        {% else %}
+          <a class="mc-nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'bienestar:login' %}">Iniciar sesión</a>
+          <a class="btn-mc ms-2" style="height:40px;font-size:15px;" href="{% url 'bienestar:registro' %}">Crear cuenta</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    {% for mensaje in messages %}
+      {% if mensaje.tags == 'error' %}
+        <div class="mc-alert mb-3" role="alert">{{ mensaje }}</div>
+      {% else %}
+        <div class="mc-alert-ok mb-3" role="status">{{ mensaje }}</div>
+      {% endif %}
+    {% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="mc-pie">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>MindCare · Proyecto SENA, Análisis y Desarrollo de Software, ficha 3235908.</span>
+      <span>Aprendiz: Esteban David Vega Iriarte</span>
+    </div>
+  </footer>
+</body>
+</html>

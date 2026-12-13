@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block titulo %}Mi panel{% endblock %}
+{% block contenido %}
+  <p class="mc-eyebrow mb-1">Panel</p>
+  <h1 class="mc-title mb-4" style="font-size:32px;">Hola, {{ usuario_actual.nombres }}</h1>
+
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-lg-6">
+      <div class="mc-hero p-4 h-100">
+        <p class="mb-1" style="opacity:.85;">Evaluación de hoy</p>
+        {% if evaluacion_hoy %}
+          <p class="mb-2" style="font-size:22px;font-weight:800;">
+            Ánimo {{ evaluacion_hoy.animo }} · Ansiedad {{ evaluacion_hoy.ansiedad }} · Estrés {{ evaluacion_hoy.estres }}
+          </p>
+          <p class="mb-0" style="opacity:.85;">Ya la registraste. ¡Bien hecho!</p>
+        {% else %}
+          <p class="mb-3" style="font-size:20px;font-weight:700;">Todavía no registras cómo te sientes hoy.</p>
+          <a href="{% url 'bienestar:evaluacion' %}" class="btn-mc-outline">Hacer mi evaluación</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="mc-card-soft p-4 h-100">
+        <p class="mc-subtitle mb-1">Entradas del diario</p>
+        <p class="mc-numero mb-0">{{ total_entradas }}</p>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="mc-card-soft p-4 h-100">
+        <p class="mc-subtitle mb-1">Actividades realizadas</p>
+        <p class="mc-numero mb-0">{{ total_realizadas }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="mc-card-soft p-4 h-100">
+        <h2 class="mb-3" style="font-size:20px;font-weight:800;">Últimas evaluaciones</h2>
+        {% if ultimas_evaluaciones %}
+          <div class="table-responsive">
+            <table class="table align-middle mb-3">
+              <thead><tr><th>Fecha</th><th>Ánimo</th><th>Ansiedad</th><th>Estrés</th></tr></thead>
+              <tbody>
+                {% for e in ultimas_evaluaciones %}
+                  <tr><td>{{ e.fecha|date:"d/m/Y" }}</td><td>{{ e.animo }}</td><td>{{ e.ansiedad }}</td><td>{{ e.estres }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="mc-subtitle mb-0">
+            Promedios: ánimo {{ promedios.animo|floatformat:1 }}, ansiedad {{ promedios.ansiedad|floatformat:1 }}, estrés {{ promedios.estres|floatformat:1 }}.
+          </p>
+        {% else %}
+          <p class="mc-subtitle mb-0">Aún no hay evaluaciones.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="mc-card-soft p-4 h-100">
+        <h2 class="mb-3" style="font-size:20px;font-weight:800;">Recomendado para ti</h2>
+        {% for r in recomendaciones %}
+          <div class="mb-3">
+            <strong>{{ r.actividad.titulo }}</strong>
+            <div class="mc-subtitle" style="font-size:14px;">{{ r.motivo }}</div>
+          </div>
+        {% empty %}
+          <p class="mc-subtitle">Cuando una evaluación muestre ansiedad o estrés altos, o un ánimo bajo, aparecerán aquí.</p>
+        {% endfor %}
+        <a href="{% url 'bienestar:recomendaciones' %}">Ver todas</a>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Eliminar entrada{% endblock %}
+{% block contenido %}
+  <div class="mx-auto" style="max-width:560px;">
+    <div class="mc-card p-4 p-md-5">
+      <h1 class="mc-title mb-3" style="font-size:26px;">¿Eliminar esta entrada?</h1>
+      <p class="mc-subtitle mb-2">{{ entrada.fecha|date:"d/m/Y" }} · {{ entrada.emocion }}</p>
+      <p class="mc-texto-entrada">{{ entrada.texto }}</p>
+      <p class="mc-error">Esta acción no se puede deshacer.</p>
+      <form method="post" class="d-flex gap-2">
+        {% csrf_token %}
+        <button type="submit" class="btn-mc-alerta">Sí, eliminar</button>
+        <a href="{% url 'bienestar:diario' %}" class="btn-mc-outline">Cancelar</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

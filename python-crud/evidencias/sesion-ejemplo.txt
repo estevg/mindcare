@@ -1,0 +1,226 @@
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 2
+
+--- Evaluaciones ---
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  4   Camila Rojas Herrera  2026-12-12  4      8        7       Me sentí con mucha presión.
+  3   Andrés Pérez Molina   2026-12-11  8      2        3       
+  2   Laura Gómez Díaz      2026-12-11  5      7        6       Semana de entregas.
+  1   Laura Gómez Díaz      2026-12-10  7      3        4       Buen día, dormí bien.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 1
+
+--- Registrar evaluación ---
+  1. Laura Gómez Díaz
+  2. Andrés Pérez Molina
+  3. Camila Rojas Herrera
+Id del usuario: 9
+  Dato no válido: El usuario indicado no existe.
+Id del usuario: abc
+  Dato no válido: El usuario debe ser un número entero.
+Id del usuario: 2
+Fecha AAAA-MM-DD [2026-12-13]: 2026-12-20
+  Dato no válido: La fecha no puede ser futura.
+Fecha AAAA-MM-DD [2026-12-13]: 2020-02-02
+Ánimo (0-10): 11
+  Dato no válido: El ánimo debe ser un número entero entre 0 y 10.
+Ánimo (0-10): 7
+Ansiedad (0-10): x
+  Dato no válido: La ansiedad debe ser un número entero entre 0 y 10.
+Ansiedad (0-10): 3
+Estrés (0-10): 4
+Nota (opcional, máx. 500 caracteres): Sesión de demostración
+  Evaluación registrada con id 13.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 1
+
+--- Registrar evaluación ---
+  1. Laura Gómez Díaz
+  2. Andrés Pérez Molina
+  3. Camila Rojas Herrera
+Id del usuario: 2
+Fecha AAAA-MM-DD [2026-12-13]: 2020-02-02
+Ánimo (0-10): 5
+Ansiedad (0-10): 5
+Estrés (0-10): 5
+Nota (opcional, máx. 500 caracteres): 
+  Error: Ya existe una evaluación de ese usuario para esa fecha.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 3
+
+--- Buscar evaluaciones ---
+  1. Por usuario
+  2. Por fecha
+Elige 1 o 2: 1
+Id del usuario: 1
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  2   Laura Gómez Díaz      2026-12-11  5      7        6       Semana de entregas.
+  1   Laura Gómez Díaz      2026-12-10  7      3        4       Buen día, dormí bien.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 3
+
+--- Buscar evaluaciones ---
+  1. Por usuario
+  2. Por fecha
+Elige 1 o 2: 2
+Fecha AAAA-MM-DD: 2020-02-02
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  13  Andrés Pérez Molina   2020-02-02  7      3        4       Sesión de demostración
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 4
+
+--- Actualizar evaluación ---
+Id de la evaluación: 13
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  13  Andrés Pérez Molina   2020-02-02  7      3        4       Sesión de demostración
+  Enter conserva el valor entre corchetes.
+Ánimo (0-10) [7]: 
+Ansiedad (0-10) [3]: 8
+Estrés (0-10) [4]: 
+Nota (opcional, máx. 500 caracteres) [Enter conserva]: 
+  Evaluación actualizada.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 6
+
+--- Promedios por usuario ---
+  Usuario               Registros  Ánimo   Ansied.  Estrés
+  ----------------------------------------------------------
+  Laura Gómez Díaz      2          6.0     5.0      5.0
+  Andrés Pérez Molina   2          7.5     5.0      3.5
+  Camila Rojas Herrera  1          4.0     8.0      7.0
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 5
+
+--- Eliminar evaluación ---
+Id de la evaluación: 13
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  13  Andrés Pérez Molina   2020-02-02  7      8        4       Sesión de demostración
+¿Seguro que deseas eliminarla? (s/n): n
+  Operación cancelada.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 5
+
+--- Eliminar evaluación ---
+Id de la evaluación: 13
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  13  Andrés Pérez Molina   2020-02-02  7      8        4       Sesión de demostración
+¿Seguro que deseas eliminarla? (s/n): s
+  Evaluación eliminada.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 2
+
+--- Evaluaciones ---
+  ID  Usuario               Fecha       Ánimo  Ansied.  Estrés  Nota
+  ------------------------------------------------------------------------------
+  4   Camila Rojas Herrera  2026-12-12  4      8        7       Me sentí con mucha presión.
+  3   Andrés Pérez Molina   2026-12-11  8      2        3       
+  2   Laura Gómez Díaz      2026-12-11  5      7        6       Semana de entregas.
+  1   Laura Gómez Díaz      2026-12-10  7      3        4       Buen día, dormí bien.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 7
+  Opción no válida, elige un número del menú.
+
+=== MindCare · Evaluaciones diarias ===
+1. Registrar evaluación
+2. Listar evaluaciones
+3. Buscar por usuario o fecha
+4. Actualizar evaluación
+5. Eliminar evaluación
+6. Ver promedios por usuario
+0. Salir
+Elige una opción: 0
+Hasta pronto.

@@ -1,2 +1,6 @@
 .DS_Store
 *.bak
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

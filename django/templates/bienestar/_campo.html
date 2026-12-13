@@ -1,0 +1,7 @@
+{% comment %}Un campo de formulario: etiqueta, control, ayuda y errores.{% endcomment %}
+<div class="mb-3">
+  <label class="mc-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+  {{ campo }}
+  {% if campo.help_text %}<div class="mc-ayuda">{{ campo.help_text }}</div>{% endif %}
+  {% for e in campo.errors %}<div class="mc-error" role="alert">{{ e }}</div>{% endfor %}
+</div>

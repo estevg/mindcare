@@ -1,0 +1,153 @@
+{
+  "proyecto": "MindCare",
+  "autor": "Esteban David Vega Iriarte",
+  "ficha": "3235908",
+  "herramienta": "Selenium WebDriver (Python) + pytest",
+  "ronda": 1,
+  "inicio": "2026-12-13 18:10:47",
+  "fin": "2026-12-13 18:11:16",
+  "duracion_total_s": 28.81,
+  "total": 15,
+  "aprobados": 14,
+  "fallidos": 1,
+  "porcentaje_exito": 93.3,
+  "usuarios_en_bd_antes": 4,
+  "usuarios_de_prueba_borrados": 1,
+  "casos": [
+    {
+      "id": "CP01",
+      "nombre": "Registro exitoso",
+      "requisito": "RF01",
+      "resultado": "APROBADO",
+      "duracion_s": 0.9,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP01-registro-exitoso.png"
+    },
+    {
+      "id": "CP02",
+      "nombre": "Registro con datos invalidos muestra mensajes",
+      "requisito": "RF01",
+      "resultado": "APROBADO",
+      "duracion_s": 0.56,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP02-registro-invalido.png"
+    },
+    {
+      "id": "CP03",
+      "nombre": "Inicio de sesion correcto lleva al panel",
+      "requisito": "RF02",
+      "resultado": "APROBADO",
+      "duracion_s": 0.74,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP03-login-correcto.png"
+    },
+    {
+      "id": "CP04",
+      "nombre": "Inicio de sesion con contrasena incorrecta muestra error",
+      "requisito": "RF02",
+      "resultado": "APROBADO",
+      "duracion_s": 0.78,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP04-login-clave-incorrecta.png"
+    },
+    {
+      "id": "CP05",
+      "nombre": "Acceso al panel sin sesion redirige al login",
+      "requisito": "RF02",
+      "resultado": "APROBADO",
+      "duracion_s": 0.2,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP05-panel-sin-sesion.png"
+    },
+    {
+      "id": "CP06",
+      "nombre": "Evaluacion diaria con ansiedad alta genera recomendacion",
+      "requisito": "RF03/RF06",
+      "resultado": "APROBADO",
+      "duracion_s": 0.77,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP06-evaluacion-guardada.png"
+    },
+    {
+      "id": "CP07",
+      "nombre": "Evaluacion duplicada el mismo dia es rechazada",
+      "requisito": "RF03",
+      "resultado": "APROBADO",
+      "duracion_s": 1.47,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP07-evaluacion-duplicada.png"
+    },
+    {
+      "id": "CP08",
+      "nombre": "Diario: crear entrada",
+      "requisito": "RF05",
+      "resultado": "APROBADO",
+      "duracion_s": 0.72,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP08-diario-crear.png"
+    },
+    {
+      "id": "CP09",
+      "nombre": "Diario: editar entrada",
+      "requisito": "RF05",
+      "resultado": "APROBADO",
+      "duracion_s": 0.77,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP09-diario-editar.png"
+    },
+    {
+      "id": "CP10",
+      "nombre": "Diario: eliminar entrada con confirmacion",
+      "requisito": "RF05",
+      "resultado": "APROBADO",
+      "duracion_s": 1.88,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP10-diario-eliminar.png"
+    },
+    {
+      "id": "CP11",
+      "nombre": "Filtro de actividades por categoria",
+      "requisito": "RF04",
+      "resultado": "APROBADO",
+      "duracion_s": 0.76,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP11-filtro-actividades.png"
+    },
+    {
+      "id": "CP12",
+      "nombre": "Cerrar sesion",
+      "requisito": "RF02",
+      "resultado": "FALLIDO",
+      "duracion_s": 10.35,
+      "mensaje": "Message: No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'",
+      "captura": "capturas/F01-cerrar-sesion-sin-mensaje.png"
+    },
+    {
+      "id": "CP13",
+      "nombre": "Registro con correo repetido es rechazado por el servidor",
+      "requisito": "RF01",
+      "resultado": "APROBADO",
+      "duracion_s": 0.95,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP13-registro-correo-repetido.png"
+    },
+    {
+      "id": "CP14",
+      "nombre": "Marcar una actividad como realizada",
+      "requisito": "RF04",
+      "resultado": "APROBADO",
+      "duracion_s": 0.72,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP14-actividad-realizada.png"
+    },
+    {
+      "id": "CP15",
+      "nombre": "Perfil: actualizar datos y ver el progreso en el panel",
+      "requisito": "RF07",
+      "resultado": "APROBADO",
+      "duracion_s": 0.25,
+      "mensaje": "Todas las aserciones se cumplieron.",
+      "captura": "capturas/CP15-perfil-actualizado.png"
+    }
+  ]
+}

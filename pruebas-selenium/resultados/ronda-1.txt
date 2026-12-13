@@ -1,0 +1,58 @@
+MindCare - Reporte de pruebas funcionales (Selenium WebDriver con Python)
+Autor: Esteban David Vega Iriarte - Ficha 3235908
+Ronda 1: 2026-12-13 18:10:47 a 2026-12-13 18:11:16 (28.81 s)
+
+Total: 15   Aprobados: 14   Fallidos: 1   Exito: 93.3 %
+
+ID    Requisito  Caso                                                Resultado   Dur. (s)
+-----------------------------------------------------------------------------------------
+CP01  RF01       Registro exitoso                                    APROBADO         0.9
+CP02  RF01       Registro con datos invalidos muestra mensajes       APROBADO        0.56
+CP03  RF02       Inicio de sesion correcto lleva al panel            APROBADO        0.74
+CP04  RF02       Inicio de sesion con contrasena incorrecta muestra errorAPROBADO        0.78
+CP05  RF02       Acceso al panel sin sesion redirige al login        APROBADO         0.2
+CP06  RF03/RF06  Evaluacion diaria con ansiedad alta genera recomendacionAPROBADO        0.77
+CP07  RF03       Evaluacion duplicada el mismo dia es rechazada      APROBADO        1.47
+CP08  RF05       Diario: crear entrada                               APROBADO        0.72
+CP09  RF05       Diario: editar entrada                              APROBADO        0.77
+CP10  RF05       Diario: eliminar entrada con confirmacion           APROBADO        1.88
+CP11  RF04       Filtro de actividades por categoria                 APROBADO        0.76
+CP12  RF02       Cerrar sesion                                       FALLIDO        10.35
+CP13  RF01       Registro con correo repetido es rechazado por el servidorAPROBADO        0.95
+CP14  RF04       Marcar una actividad como realizada                 APROBADO        0.72
+CP15  RF07       Perfil: actualizar datos y ver el progreso en el panelAPROBADO        0.25
+
+Detalle:
+- CP01 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP01-registro-exitoso.png
+- CP02 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP02-registro-invalido.png
+- CP03 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP03-login-correcto.png
+- CP04 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP04-login-clave-incorrecta.png
+- CP05 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP05-panel-sin-sesion.png
+- CP06 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP06-evaluacion-guardada.png
+- CP07 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP07-evaluacion-duplicada.png
+- CP08 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP08-diario-crear.png
+- CP09 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP09-diario-editar.png
+- CP10 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP10-diario-eliminar.png
+- CP11 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP11-filtro-actividades.png
+- CP12 [FALLIDO] Message: No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'
+    captura: capturas/F01-cerrar-sesion-sin-mensaje.png
+- CP13 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP13-registro-correo-repetido.png
+- CP14 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP14-actividad-realizada.png
+- CP15 [APROBADO] Todas las aserciones se cumplieron.
+    captura: capturas/CP15-perfil-actualizado.png
+
+Usuarios en la base antes de la ronda: 4
+Usuarios de prueba borrados al final: 1

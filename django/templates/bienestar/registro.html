@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block contenido %}
+  <div class="mx-auto" style="max-width:560px;">
+    <div class="mc-card p-4 p-md-5">
+      <h1 class="mc-title mb-1" style="font-size:28px;">Crea tu cuenta</h1>
+      <p class="mc-subtitle mb-4">Es gratis y solo toma un minuto.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-6">{% include "bienestar/_campo.html" with campo=form.nombres %}</div>
+          <div class="col-md-6">{% include "bienestar/_campo.html" with campo=form.apellidos %}</div>
+        </div>
+        {% include "bienestar/_campo.html" with campo=form.cedula %}
+        {% include "bienestar/_campo.html" with campo=form.fecha_nacimiento %}
+        {% include "bienestar/_campo.html" with campo=form.correo %}
+        {% include "bienestar/_campo.html" with campo=form.contrasena %}
+        {% include "bienestar/_campo.html" with campo=form.confirmar %}
+        <button type="submit" class="btn-mc w-100 mt-2">Crear cuenta</button>
+      </form>
+      <p class="mt-4 mb-0 text-center">¿Ya tienes cuenta? <a href="{% url 'bienestar:login' %}">Inicia sesión</a></p>
+    </div>
+  </div>
+{% endblock %}

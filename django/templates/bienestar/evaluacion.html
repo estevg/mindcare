@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Evaluación diaria{% endblock %}
+{% block contenido %}
+  <div class="row g-4">
+    <div class="col-12 col-lg-6">
+      <p class="mc-eyebrow mb-1">Evaluación diaria</p>
+      <h1 class="mc-title mb-2" style="font-size:30px;">¿Cómo estás hoy?</h1>
+      <p class="mc-subtitle mb-4">Puntúa de 0 a 10. Solo se guarda una evaluación por día.</p>
+      <form method="post" novalidate class="mc-card-soft p-4">
+        {% csrf_token %}
+        {% include "bienestar/_campo.html" with campo=form.fecha %}
+        <div class="row">
+          <div class="col-4">{% include "bienestar/_campo.html" with campo=form.animo %}</div>
+          <div class="col-4">{% include "bienestar/_campo.html" with campo=form.ansiedad %}</div>
+          <div class="col-4">{% include "bienestar/_campo.html" with campo=form.estres %}</div>
+        </div>
+        {% include "bienestar/_campo.html" with campo=form.nota %}
+        <button type="submit" class="btn-mc w-100">Guardar evaluación</button>
+      </form>
+    </div>
+    <div class="col-12 col-lg-6">
+      <h2 class="mc-title mb-3" style="font-size:22px;">Tu historial</h2>
+      {% if historial %}
+        <div class="mc-card-soft p-3">
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead><tr><th>Fecha</th><th>Ánimo</th><th>Ansiedad</th><th>Estrés</th><th>Nota</th></tr></thead>
+              <tbody>
+                {% for e in historial %}
+                  <tr>
+                    <td>{{ e.fecha|date:"d/m/Y" }}</td>
+                    <td>{{ e.animo }}</td><td>{{ e.ansiedad }}</td><td>{{ e.estres }}</td>
+                    <td>{{ e.nota|default:"-" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {% else %}
+        <div class="mc-card-soft p-4"><p class="mc-subtitle mb-0">Todavía no tienes evaluaciones.</p></div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

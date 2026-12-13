@@ -1,0 +1,13 @@
+"""
+MindCare - Configuración WSGI del proyecto.
+
+Autor: Esteban David Vega Iriarte - Ficha 3235908
+"""
+
+import os
+
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "mindcare.settings")
+
+application = get_wsgi_application()

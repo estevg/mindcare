@@ -1,0 +1,99 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium/.venv/bin/python
+rootdir: /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium
+configfile: pytest.ini
+testpaths: pruebas
+collecting ... collected 15 items
+
+pruebas/test_mindcare.py::test_cp01_registro_exitoso PASSED              [  6%]
+pruebas/test_mindcare.py::test_cp02_registro_invalido PASSED             [ 13%]
+pruebas/test_mindcare.py::test_cp13_registro_correo_repetido PASSED      [ 20%]
+pruebas/test_mindcare.py::test_cp03_login_correcto PASSED                [ 26%]
+pruebas/test_mindcare.py::test_cp04_login_clave_incorrecta PASSED        [ 33%]
+pruebas/test_mindcare.py::test_cp05_panel_sin_sesion PASSED              [ 40%]
+pruebas/test_mindcare.py::test_cp12_cerrar_sesion FAILED                 [ 46%]
+pruebas/test_mindcare.py::test_cp06_evaluacion_ansiedad_alta PASSED      [ 53%]
+pruebas/test_mindcare.py::test_cp07_evaluacion_duplicada PASSED          [ 60%]
+pruebas/test_mindcare.py::test_cp08_diario_crear PASSED                  [ 66%]
+pruebas/test_mindcare.py::test_cp09_diario_editar PASSED                 [ 73%]
+pruebas/test_mindcare.py::test_cp10_diario_eliminar PASSED               [ 80%]
+pruebas/test_mindcare.py::test_cp11_filtro_actividades PASSED            [ 86%]
+pruebas/test_mindcare.py::test_cp14_marcar_actividad PASSED              [ 93%]
+pruebas/test_mindcare.py::test_cp15_perfil_y_panel PASSED                [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_cp12_cerrar_sesion ____________________________
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="c46b523692a28def46511ee199750ad6")>
+sesion = {'nombres': 'Prueba', 'apellidos': 'Automatizada Selenium', 'cedula': '950104871', 'fecha_nacimiento': '1999-05-20', ...}
+captura = <function captura.<locals>.tomar at 0x10b5c5440>
+
+    @pytest.mark.caso("CP12", "Cerrar sesion", "RF02")
+    def test_cp12_cerrar_sesion(driver, sesion, captura):
+        driver.get(url("panel.php"))
+        driver.find_element(By.XPATH, "//aside//a[contains(., 'Cerrar sesión')]").click()
+    
+        esperar_url(driver, "login.php")
+>       esperar_texto(driver, "Cerraste sesión. ¡Hasta pronto!")
+
+pruebas/test_mindcare.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pruebas/ayudas.py:85: in esperar_texto
+    WebDriverWait(driver, ESPERA, ignored_exceptions=ignorar).until(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="c46b523692a28def46511ee199750ad6")>
+method = <function esperar_texto.<locals>.<lambda> at 0x10b5c5bc0>
+message = "No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'"
+
+    def until(self, method: Callable[[D], Literal[False] | T], message: str = "") -> T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Args:
+            method: A callable object that takes a WebDriver instance as an
+                argument.
+            message: Optional message for TimeoutException.
+    
+        Returns:
+            The result of the last call to `method`.
+    
+        Raises:
+            TimeoutException: If 'method' does not return a truthy value within
+                the WebDriverWait object's timeout.
+    
+        Example:
+            >>> from selenium.webdriver.common.by import By
+            >>> from selenium.webdriver.support.wait import WebDriverWait
+            >>> from selenium.webdriver.support import expected_conditions as EC
+            >>>
+            >>> # Wait until an element is visible on the page
+            >>> wait = WebDriverWait(driver, 10)
+            >>> element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+            >>> print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message: No apareció el texto: 'Cerraste sesión. ¡Hasta pronto!'
+
+.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py:121: TimeoutException
+- generated xml file: /Users/elliot/Dev/Hub/04_Study/sena/actividades-faltantes/programacion/mindcare-codigo/pruebas-selenium/resultados/ronda-1-junit.xml -
+=========================== short test summary info ============================
+FAILED pruebas/test_mindcare.py::test_cp12_cerrar_sesion - selenium.common.ex...
+======================== 1 failed, 14 passed in 28.76s =========================
