@@ -1,0 +1,193 @@
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+newman
+
+MindCare API
+
+❏ 1. Registro
+↳ Registro exitoso
+  POST http://127.0.0.1:8000/api/registro [201 Created, 431B, 97ms]
+  ✓  El código de estado es 201
+  ✓  Responde el mensaje y el usuario sin contraseña
+
+↳ Registro con correo repetido (error 400)
+  POST http://127.0.0.1:8000/api/registro [400 Bad Request, 347B, 3ms]
+  ✓  El código de estado es 400
+  ✓  El error está en el campo correo
+
+↳ Registro con datos inválidos (error 400)
+  POST http://127.0.0.1:8000/api/registro [400 Bad Request, 536B, 2ms]
+  ✓  El código de estado es 400
+  ✓  Informa cédula, correo y contraseña inválidos
+
+❏ 2. Autenticación
+↳ Login fallido (error 401)
+  POST http://127.0.0.1:8000/api/login [401 Unauthorized, 330B, 75ms]
+  ✓  El código de estado es 401
+  ✓  Responde el error de credenciales
+
+↳ Login exitoso (guarda el token)
+  POST http://127.0.0.1:8000/api/login [200 OK, 491B, 75ms]
+  ✓  El código de estado es 200
+  ✓  Responde Autenticación satisfactoria con token y usuario
+
+↳ Sin token (error 401)
+  GET http://127.0.0.1:8000/api/actividades [401 Unauthorized, 397B, 1ms]
+  ✓  El código de estado es 401
+  ✓  Pide autenticación
+
+↳ Token inválido (error 401)
+  GET http://127.0.0.1:8000/api/actividades [401 Unauthorized, 357B, 2ms]
+  ✓  El código de estado es 401
+  ✓  Rechaza el token
+
+❏ 3. Actividades
+↳ Listar actividades
+  GET http://127.0.0.1:8000/api/actividades [200 OK, 1.3kB, 2ms]
+  ✓  El código de estado es 200
+  ✓  Devuelve las 6 actividades con sus campos
+
+↳ Filtrar actividades por categoría
+  GET http://127.0.0.1:8000/api/actividades?categoria=Respiración [200 OK, 629B, 2ms]
+  ✓  El código de estado es 200
+  ✓  Todas son de la categoría pedida
+
+↳ Filtro con categoría inválida (error 400)
+  GET http://127.0.0.1:8000/api/actividades?categoria=Yoga [400 Bad Request, 376B, 2ms]
+  ✓  El código de estado es 400
+  ✓  Informa el error de categoría
+
+↳ Marcar actividad como realizada
+  POST http://127.0.0.1:8000/api/actividades/1/realizada [201 Created, 394B, 2ms]
+  ✓  El código de estado es 201
+  ✓  Confirma la actividad realizada
+
+↳ Marcar actividad inexistente (error 404)
+  POST http://127.0.0.1:8000/api/actividades/999999/realizada [404 Not Found, 319B, 2ms]
+  ✓  El código de estado es 404
+  ✓  Responde que no existe
+
+❏ 4. Evaluaciones y recomendaciones
+↳ Crear evaluación
+  POST http://127.0.0.1:8000/api/evaluaciones [201 Created, 434B, 4ms]
+  ✓  El código de estado es 201
+  ✓  Devuelve la evaluación creada
+
+↳ Crear evaluación repetida el mismo día (error 400)
+  POST http://127.0.0.1:8000/api/evaluaciones [400 Bad Request, 356B, 3ms]
+  ✓  El código de estado es 400
+  ✓  Informa que ya existe una evaluación
+
+↳ Crear evaluación fuera de rango (error 400)
+  POST http://127.0.0.1:8000/api/evaluaciones [400 Bad Request, 426B, 3ms]
+  ✓  El código de estado es 400
+  ✓  Informa los campos fuera de rango
+
+↳ Listar evaluaciones
+  GET http://127.0.0.1:8000/api/evaluaciones [200 OK, 396B, 2ms]
+  ✓  El código de estado es 200
+  ✓  Solo trae la evaluación del usuario
+
+↳ Ver una evaluación
+  GET http://127.0.0.1:8000/api/evaluaciones/6 [200 OK, 392B, 2ms]
+  ✓  El código de estado es 200
+  ✓  Devuelve el detalle
+
+↳ Actualizar una evaluación
+  PUT http://127.0.0.1:8000/api/evaluaciones/6 [200 OK, 438B, 5ms]
+  ✓  El código de estado es 200
+  ✓  Devuelve los valores nuevos
+
+↳ Ver una evaluación inexistente (error 404)
+  GET http://127.0.0.1:8000/api/evaluaciones/999999 [404 Not Found, 321B, 2ms]
+  ✓  El código de estado es 404
+  ✓  Responde que no existe
+
+↳ Listar recomendaciones
+  GET http://127.0.0.1:8000/api/recomendaciones [200 OK, 758B, 3ms]
+  ✓  El código de estado es 200
+  ✓  Incluye respiración (ansiedad alta) y journaling (ánimo bajo)
+
+↳ Eliminar una evaluación
+  DELETE http://127.0.0.1:8000/api/evaluaciones/6 [200 OK, 311B, 3ms]
+  ✓  El código de estado es 200
+  ✓  Confirma la eliminación
+
+↳ Ver la evaluación eliminada (error 404)
+  GET http://127.0.0.1:8000/api/evaluaciones/6 [404 Not Found, 321B, 2ms]
+  ✓  El código de estado es 404
+  ✓  Ya no existe
+
+❏ 5. Diario emocional
+↳ Crear entrada del diario
+  POST http://127.0.0.1:8000/api/diario [201 Created, 427B, 4ms]
+  ✓  El código de estado es 201
+  ✓  Devuelve la entrada creada con los caracteres especiales intactos
+
+↳ Crear entrada inválida (error 400)
+  POST http://127.0.0.1:8000/api/diario [400 Bad Request, 421B, 3ms]
+  ✓  El código de estado es 400
+  ✓  Informa emoción y texto
+
+↳ Crear entrada con fecha futura (error 400)
+  POST http://127.0.0.1:8000/api/diario [400 Bad Request, 339B, 3ms]
+  ✓  El código de estado es 400
+  ✓  Informa que la fecha no puede ser futura
+
+↳ Listar entradas del diario
+  GET http://127.0.0.1:8000/api/diario [200 OK, 396B, 2ms]
+  ✓  El código de estado es 200
+  ✓  Trae solo las entradas del usuario
+
+↳ Ver una entrada
+  GET http://127.0.0.1:8000/api/diario/5 [200 OK, 393B, 3ms]
+  ✓  El código de estado es 200
+  ✓  Devuelve el detalle
+
+↳ Actualizar una entrada
+  PUT http://127.0.0.1:8000/api/diario/5 [200 OK, 414B, 4ms]
+  ✓  El código de estado es 200
+  ✓  Devuelve la entrada actualizada
+
+↳ Eliminar una entrada
+  DELETE http://127.0.0.1:8000/api/diario/5 [200 OK, 307B, 4ms]
+  ✓  El código de estado es 200
+  ✓  Confirma la eliminación
+
+↳ Ver la entrada eliminada (error 404)
+  GET http://127.0.0.1:8000/api/diario/5 [404 Not Found, 317B, 3ms]
+  ✓  El código de estado es 404
+  ✓  Ya no existe
+
+❏ 6. Cierre de sesión
+↳ Cerrar sesión
+  POST http://127.0.0.1:8000/api/logout [200 OK, 305B, 3ms]
+  ✓  El código de estado es 200
+  ✓  Confirma el cierre de sesión
+
+↳ Usar el token después de cerrar sesión (error 401)
+  GET http://127.0.0.1:8000/api/actividades [401 Unauthorized, 357B, 3ms]
+  ✓  El código de estado es 401
+  ✓  El token ya no sirve
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               32 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               32 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               64 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 639ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 4.69kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 1ms, max: 97ms, s.d.: 23ms] │
+└───────────────────────────────────────────────────────────────┘
