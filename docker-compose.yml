@@ -1,0 +1,28 @@
+# Prueba local de MindCare sin XAMPP (Mac/Linux).
+# Levanta Apache + PHP 8.3 y publica la web en http://127.0.0.1:8080/mindcare/
+# La base de datos NO está aquí: se usa el MySQL que ya corre en el contenedor
+# "mindcare-mysql" (puerto 3306 de esta máquina), al que PHP llega con
+# host.docker.internal.
+#
+# Uso:  docker compose up -d --build     |     docker compose down
+services:
+  web:
+    # Imagen oficial de PHP con Apache + la extensión pdo_mysql que usa conexion.php
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM php:8.3-apache
+        RUN docker-php-ext-install pdo_mysql
+    container_name: mindcare-web
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./web:/var/www/html/mindcare
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: "3306"
+      DB_NAME: mindcare
+      DB_USER: root
+      DB_PASS: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

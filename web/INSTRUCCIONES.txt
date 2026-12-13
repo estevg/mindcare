@@ -1,0 +1,54 @@
+MINDCARE - VERSIÓN WEB (PHP + MySQL)
+Aprendiz: Esteban David Vega Iriarte · Ficha 3235908
+Evidencias: GA6-220501096-AA3-EV03, AA4-EV01, AA4-EV03
+
+Puede entregar este mismo archivo ZIP en los espacios de la plataforma de
+AA3-EV03 (interfaces gráficas), AA4-EV01 (fundamentos front-end) y AA4-EV03
+(diseño front-end). Cada evidencia se identifica dentro del proyecto:
+
+  AA3-EV03  Todo el proyecto: páginas PHP, conexión y base de datos.
+  AA4-EV01  tutorial.php (título, lista de conceptos, imagen, enlaces y anclas).
+  AA4-EV03  css/, js/ y las páginas con el diseño front-end.
+
+ESTRUCTURA
+  config/conexion.php   Conexión a MySQL con PDO.
+  includes/             Cabecera, menú, pie y funciones comunes.
+  css/estilos.css       Estilos y paleta de MindCare (sobre Bootstrap 5).
+  js/                   JavaScript propio (validación, deslizadores, menú, modal).
+  img/                  Logo.
+  index.php             Inicio.
+  registro.php, login.php, logout.php
+  panel.php, evaluacion.php, diario.php, diario_editar.php, diario_eliminar.php
+  actividades.php, recomendaciones.php, perfil.php
+  tutorial.php          Tutorial del proyecto (AA4-EV01).
+  ../sql/mindcare.sql   Script de la base de datos (carpeta sql/ del ZIP).
+
+PASOS PARA EJECUTAR EL PROYECTO EN XAMPP (Windows)
+1. Copie la carpeta "web" a C:\xampp\htdocs\ y cámbiele el nombre a "mindcare".
+   Debe quedar:  C:\xampp\htdocs\mindcare\index.php
+2. Abra el Panel de control de XAMPP e inicie Apache y MySQL (botón Start).
+3. Abra MySQL Workbench (o phpMyAdmin en http://localhost/phpmyadmin).
+   Conexión: servidor 127.0.0.1, usuario root, contraseña vacía.
+   Puerto: 3306 (si su XAMPP usa 3307, escriba 3307).
+4. Ejecute el script sql/mindcare.sql completo (crea la base "mindcare",
+   las 6 tablas y datos de ejemplo). En phpMyAdmin: pestaña Importar.
+5. Revise config/conexion.php: servidor 127.0.0.1, usuario root, contraseña
+   vacía, base mindcare. Si MySQL usa el puerto 3307, cambie la línea
+   $puerto = '3307';
+6. Abra en el navegador:  http://localhost/mindcare/
+   Si Apache usa otro puerto (por ejemplo 8080):  http://localhost:8080/mindcare/
+
+PRIMER USO
+- Pulse "Crear cuenta", complete el formulario e inicie sesión.
+  (Los 3 usuarios de ejemplo del script tienen contraseñas de relleno y no
+  sirven para entrar; cree su propia cuenta.)
+- Haga la evaluación del día, escriba en el diario (crear, editar, eliminar),
+  marque actividades y revise las recomendaciones.
+
+PROBLEMAS COMUNES
+- "No se pudo conectar con la base de datos": MySQL no está iniciado, no se
+  importó mindcare.sql, o el puerto de config/conexion.php no coincide.
+- Página en blanco o error 404: la carpeta no se llama "mindcare" o no está
+  dentro de htdocs.
+- Las fuentes y Bootstrap se cargan por internet (CDN); sin conexión la
+  página se ve sin estilos de Bootstrap.

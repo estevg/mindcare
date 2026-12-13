@@ -1,0 +1,265 @@
+/* ============================================================
+   MindCare — Hoja de estilos del proyecto
+   Evidencia GA5-220501095-AA1-EV04 · Maquetación en HTML
+   Framework base: Bootstrap 5 (enlazado por CDN en cada página)
+   Este archivo aplica la identidad visual y la paleta de MindCare.
+   ============================================================ */
+
+/* --- Paleta de colores oficial (EV01) --- */
+:root {
+  --mc-fondo:      #eef2f4; /* Fondo de pantallas y campos */
+  --mc-texto:      #1e3a4e; /* Títulos y textos principales */
+  --mc-primario:   #2f6d94; /* Botón principal / acciones */
+  --mc-primario-o: #285d7f; /* Botón principal (hover) */
+  --mc-alerta:     #c74b42; /* Errores y alertas */
+  --mc-secundario: #7fb0c9; /* Color secundario */
+  --mc-texto-2:    #61707a; /* Texto secundario */
+  --mc-label:      #33454f; /* Etiquetas de formulario */
+  --mc-borde:      #e7edf0; /* Bordes de tarjetas */
+  --mc-borde-campo:#d7e0e5; /* Bordes de campos */
+  --mc-campo-bg:   #f8fafb; /* Fondo de campos */
+}
+
+/* --- Base --- */
+body {
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  background: var(--mc-fondo);
+  color: var(--mc-texto);
+}
+
+/* Sobrescribe el color primario de Bootstrap con el de MindCare */
+.text-mc        { color: var(--mc-texto) !important; }
+.text-mc-muted  { color: var(--mc-texto-2) !important; }
+.text-mc-primary{ color: var(--mc-primario) !important; }
+.bg-mc          { background: var(--mc-fondo) !important; }
+
+a { color: var(--mc-primario); text-decoration: none; }
+a:hover { color: var(--mc-primario-o); text-decoration: underline; }
+
+/* --- Marca --- */
+.mc-brand { display: flex; align-items: center; gap: 12px; }
+.mc-brand img { width: 48px; height: 48px; object-fit: contain; }
+.mc-brand span {
+  font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--mc-texto);
+}
+
+/* --- Tarjetas --- */
+.mc-card {
+  background: #fff;
+  border: 1px solid var(--mc-borde);
+  border-radius: 22px;
+  box-shadow: 0 24px 60px -28px rgba(30,58,78,0.35), 0 2px 8px rgba(30,58,78,0.05);
+}
+.mc-card-soft {
+  background: #fff;
+  border: 1px solid var(--mc-borde);
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(30,58,78,.04);
+}
+
+/* --- Títulos --- */
+.mc-title    { font-weight: 800; letter-spacing: -0.02em; color: var(--mc-texto); }
+.mc-subtitle { color: var(--mc-texto-2); }
+.mc-eyebrow  {
+  font-size: 13px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: #7d8b94;
+}
+
+/* --- Formularios --- */
+.mc-label {
+  font-size: 14.5px; font-weight: 700; color: var(--mc-label);
+  margin-bottom: 8px; display: block;
+}
+.mc-input {
+  height: 54px;
+  border-radius: 14px;
+  border: 1.5px solid var(--mc-borde-campo);
+  background: var(--mc-campo-bg);
+  padding: 0 18px;
+  font-size: 16px;
+  color: var(--mc-texto);
+  width: 100%;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea.mc-input { height: auto; padding: 14px 18px; resize: vertical; }
+.mc-input::placeholder { color: #9aa7b0; }
+.mc-input:focus {
+  outline: none;
+  border-color: var(--mc-primario);
+  box-shadow: 0 0 0 4px rgba(47,109,148,0.14);
+}
+
+/* --- Botones --- */
+.btn-mc {
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: var(--mc-primario);
+  color: #fff;
+  font-size: 17px; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -12px rgba(47,109,148,0.7);
+  transition: background .15s, transform .05s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-mc:hover  { background: var(--mc-primario-o); color: #fff; }
+.btn-mc:active { transform: translateY(1px); }
+
+.btn-mc-outline {
+  height: 54px;
+  border: 1.5px solid var(--mc-borde-campo);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--mc-label);
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn-mc-outline:hover { background: #f6f8f9; }
+
+.btn-mc-soft {
+  border: none; border-radius: 12px;
+  background: #eaf1f5; color: var(--mc-primario);
+  font-weight: 700; cursor: pointer;
+}
+.btn-mc-soft:hover { background: #dceaf1; }
+
+/* --- Alertas --- */
+.mc-alert {
+  display: flex; align-items: center; gap: 10px;
+  background: #fdf0ef; border: 1px solid #f3ccc8;
+  color: #a83b34; border-radius: 12px;
+  padding: 13px 16px; font-size: 14.5px; font-weight: 600;
+}
+.mc-alert .mc-alert-icon {
+  flex: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--mc-alerta); color: #fff;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.mc-alert-ok {
+  display: flex; align-items: center; gap: 12px;
+  background: #eef7f0; border: 1px solid #c7e5cf;
+  color: #2f7a48; border-radius: 14px;
+  padding: 16px 20px; font-size: 15.5px; font-weight: 700;
+}
+.mc-alert-ok .mc-ok-icon {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: #3d9c5d; color: #fff; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* --- Layout de la app (menú lateral + contenido) --- */
+.mc-app { display: flex; min-height: 100vh; }
+.mc-sidebar {
+  width: 262px; flex: none;
+  background: #fff; border-right: 1px solid #e4ebef;
+  display: flex; flex-direction: column;
+  padding: 26px 18px;
+}
+.mc-nav-link {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; text-align: left;
+  padding: 12px 16px; border: none; border-radius: 12px;
+  font-size: 15px; font-weight: 600; color: var(--mc-texto-2);
+  background: none; cursor: pointer; text-decoration: none;
+}
+.mc-nav-link:hover { background: #f6f8f9; color: var(--mc-texto-2); text-decoration: none; }
+.mc-nav-link .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.mc-nav-link.active { background: #eaf1f5; color: var(--mc-primario); font-weight: 700; }
+.mc-main { flex: 1; padding: 40px 52px 60px; }
+
+/* --- Utilidades varias --- */
+.mc-chip {
+  padding: 5px 12px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .03em;
+}
+.mc-pill {
+  padding: 8px 16px; border-radius: 999px;
+  border: 1.5px solid var(--mc-borde-campo);
+  background: #fff; color: #4a5a64;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.mc-pill.on { border-color: var(--mc-primario); background: var(--mc-primario); color: #fff; }
+
+/* Tarjeta destacada con degradado (resúmenes / temporizador) */
+.mc-hero {
+  background: linear-gradient(135deg, #2f6d94, #255877);
+  border-radius: 22px; color: #fff;
+  box-shadow: 0 20px 44px -24px rgba(47,109,148,.8);
+}
+
+/* Componentes de Bootstrap ajustados a la paleta */
+.form-check-input:checked {
+  background-color: var(--mc-primario);
+  border-color: var(--mc-primario);
+}
+.form-check-input:focus {
+  border-color: var(--mc-secundario);
+  box-shadow: 0 0 0 .2rem rgba(47,109,148,0.20);
+}
+.form-range::-webkit-slider-thumb { background: var(--mc-primario); }
+.form-range::-moz-range-thumb     { background: var(--mc-primario); }
+.form-range::-webkit-slider-runnable-track { background: #dbe6ec; }
+
+/* Responsive: en móvil el menú lateral pasa arriba */
+@media (max-width: 768px) {
+  .mc-app { flex-direction: column; }
+  .mc-sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e4ebef; }
+  .mc-main { padding: 28px 20px 48px; }
+}
+
+/* ============================================================
+   Añadidos de la versión web (PHP + MySQL)
+   ============================================================ */
+
+/* Opciones tipo "pastilla" con botón de radio oculto (emociones del diario) */
+.mc-opcion { position: relative; display: inline-block; }
+.mc-opcion input { position: absolute; opacity: 0; pointer-events: none; }
+.mc-opcion .mc-pill { border-radius: 12px; display: inline-block; }
+.mc-opcion input:checked + .mc-pill { border-color: var(--mc-primario); background: var(--mc-primario); color: #fff; }
+.mc-opcion input:focus-visible + .mc-pill { outline: 3px solid rgba(47,109,148,.35); }
+
+/* Errores de validación (cliente y servidor) */
+.mc-input.is-invalid { border-color: var(--mc-alerta); background-image: none; }
+.invalid-feedback { color: #a83b34; font-weight: 600; font-size: 13.5px; }
+
+/* Valor numérico que acompaña a los deslizadores 0-10 */
+.mc-valor {
+  min-width: 44px; text-align: center; font-weight: 800; font-size: 20px;
+  color: var(--mc-primario); background: #eaf1f5; border-radius: 10px; padding: 2px 10px;
+}
+
+/* Barra superior de las páginas públicas (inicio y tutorial) */
+.mc-topbar {
+  background: #fff; border-bottom: 1px solid #e4ebef;
+  padding: 14px 0; position: sticky; top: 0; z-index: 10;
+}
+.mc-topbar .mc-brand img { width: 40px; height: 40px; }
+.mc-topbar .mc-brand span { font-size: 21px; }
+
+/* Portada de la landing */
+.mc-landing-hero { padding: 72px 0 56px; }
+.mc-landing-hero h1 { font-size: 46px; line-height: 1.1; }
+.mc-pie { color: var(--mc-texto-2); font-size: 14px; padding: 28px 0 40px; }
+
+/* Tutorial */
+.mc-tutorial h2 { scroll-margin-top: 84px; }
+.mc-codigo {
+  background: #f1f5f7; border: 1px solid var(--mc-borde); border-radius: 12px;
+  padding: 14px 16px; font-size: 14px; overflow-x: auto; color: var(--mc-texto);
+}
+
+/* Menú lateral plegable en móvil */
+.mc-menu-contenido { display: flex; flex-direction: column; flex: 1; }
+.mc-menu-boton { display: none; }
+.mc-sidebar { position: sticky; top: 0; height: 100vh; }
+@media (max-width: 768px) {
+  .mc-sidebar { position: static; height: auto; padding: 14px 18px; }
+  .mc-menu-boton { display: inline-flex; margin-left: auto; }
+  .mc-sidebar .mc-menu-contenido { display: none; }
+  .mc-sidebar.abierto .mc-menu-contenido { display: flex; padding-top: 12px; gap: 12px; }
+  .mc-landing-hero h1 { font-size: 34px; }
+}
